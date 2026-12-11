@@ -20,6 +20,7 @@
   },
   "homepage": "https://github.com/mick111/homebridge-accessories#readme",
   "dependencies": {
+    "nan": "^2.30.0",
     "rpio": "^2.2.0"
   },
   "engines": {
