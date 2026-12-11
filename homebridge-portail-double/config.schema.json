@@ -64,6 +64,12 @@
         "type": "number",
         "required": true,
         "default": 500
+      },
+      "exposeMainDoorOnly": {
+        "title": "Expose only the main door",
+        "description": "If True, the secondary door (Portillon) is not exposed to HomeKit; only the main door is.",
+        "type": "boolean",
+        "default": false
       }
     }
   }

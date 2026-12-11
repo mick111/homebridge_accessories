@@ -25,6 +25,7 @@ class PortailDouble {
     this.PetiteOuverture_GPIO = config.PetiteOuverture_GPIO;
     this.Contact_GPIO = config.Contact_GPIO;
     this.Contact_closedValueIsHigh = config.Contact_closedValueIsHigh;
+    this.exposeMainDoorOnly = config.exposeMainDoorOnly;
 
     // To make the switches to be temporary
     this.TempSwitchDurationMS = 500;
@@ -370,14 +371,17 @@ class PortailDouble {
   }
 
   getServices() {
-    return [
+    const services = [
       this.informationService,
       this.GrandeOuverture_SwitchService,
       this.PetiteOuverture_SwitchService,
       this.Contact_ContactSensorService,
       this.GarageDoorOpenerService,
-      this.GarageDoor2OpenerService,
     ];
+    if (!this.exposeMainDoorOnly) {
+      services.push(this.GarageDoor2OpenerService);
+    }
+    return services;
   }
 
   pollcb() {
